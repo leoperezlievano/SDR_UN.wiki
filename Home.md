@@ -16,6 +16,7 @@ En la wiki encontrará las páginas:
 
 Este repositorio se puede clonar como:
 
-> $ git clone https://bitbucket.org/pcb_embedded_systems/project_pcb.git
-Disfruta!
+> $ git clone https://github.com/leoperezlievano/SDR_UN.git
+
+Buena travesía!
 
