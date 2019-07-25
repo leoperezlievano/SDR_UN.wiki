@@ -1,6 +1,6 @@
 # Modificacion y Agrego del xc3sprog para la FPGA en el Openocd
 
-El xc3sprog se puede encontrar https://github.com/leoperezlievano/SDR_UN/tree/master/SW 
+La carpeta de xc3sprog se puede encontrar https://github.com/leoperezlievano/SDR_UN/tree/master/SW 
 Luego pegarla en la siguiente dirección.
 
 > cd source/package/feeds/package
