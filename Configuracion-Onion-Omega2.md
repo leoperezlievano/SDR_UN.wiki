@@ -14,7 +14,7 @@ https://docs.onion.io/omega2-docs/updating-the-omega-using-console.html
 
 La compilación cruzada solo significa compilar un ejecutable destinado a una plataforma que es diferente de aquella en la que se realiza la compilación. En este caso, utilizará la computadora, que probablemente se ejecuta en el conjunto de instrucciones x86, para compilar un archivo ejecutable para Omega.
 
-Para programar el micro STM32F722 y la FPGA spartan 6 es necesario contar con la cadena de herraminetas para usar el protocolo JTAG, en este caso se utilizo el programa OPENOCD y xc3sprog incluido dentro del openocd.
+Para programar el micro STM32F722 y la FPGA spartan 6 es necesario contar con la cadena de herramientas para usar el protocolo JTAG, en este caso se utilizo el programa OPENOCD y xc3sprog incluido dentro del openocd.
 
 Por lo tanto lo primero es descargar dichas herramientas e instalarlas las cuales se pueden hacer con las siguientes instrucciones.
 
@@ -35,9 +35,11 @@ Ahora se debe realizar una actualización de los feeds, que se hace con el coman
 Luego de esto, instalamos la herramienta openocd para que se encuentre disponible dentro de la configuración del kernel.
 
 > scripts/feeds install openocd
+
 En ocasiones se tienen inconvenientes con el repositorio por defecto del Openocd, por tal razón se debe modificar el archivo Makefile presente en la carpeta feeds con el siguiente comando:
 
 > gedit feeds/packages/utils/openocd/Makefile
+
 Basta con cambiar la dirección url que viene por defecto por la siguiente:
 
 > PKG_SOURCE_URL:=http://repo.or.cz/r/openocd.git
