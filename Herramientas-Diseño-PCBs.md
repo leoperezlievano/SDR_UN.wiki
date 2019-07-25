@@ -33,15 +33,23 @@ sudo apt-get install freecad freecad-doc && sudo apt-get upgrade
 # Diseño e implementación de PCB
 
 
-A continuación se muestra el resultado final del diseño del PCB usando PCBnew y su herramienta 3D.
+A continuación se muestra el resultado final del diseño del PCB y su herramienta 3D.
 
-La siguiente figura muestra como quedó la capa F de nuestra PCB, corespondiente a la capa principal, donde se encuentra ubicada la FPGA, la ONION, los pin headers, puerto USB Host, switch de reset para el MCU, FPGA y ONION, los led's del MCU y la FPGA.
+La siguiente figura muestra como quedó la capa F de nuestra PCB, corespondiente a la capa principal, donde se encuentra ubicada la FPGA, la ONION, los pin headers, puerto USB Host, 
+
+La siguiente figura muestra la capa top de la PCB, correspondiente a la capa principal, donde se encuentra el STM32F722, la onion los chips de RF, puerto USB Host, switch de reset para el MCU, FPGA y ONION, los led's del MCU, onion y la FPGA.
 
 ![Vista_Top_pcb](https://github.com/leoperezlievano/SDR_UN/blob/master/Imagenes%20GITHUB/top.png)
 
+La siguiente figura muestra la PCB en 3D de la capa top de la PCB.
+
 ![Vista_Top_pcb_3d](https://github.com/leoperezlievano/SDR_UN/blob/master/Imagenes%20GITHUB/top_3d.png)
 
+La capa Bottom se dejó la FPGA, donde se coloco al respaldo del MCU.
+
 ![Vista_bot_pcb](https://github.com/leoperezlievano/SDR_UN/blob/master/Imagenes%20GITHUB/bot.png)
+
+La siguiente figura muestra la PCB en 3D de la capa bottom de la PCB.
 
 ![Vista_bot_pcb_3d](https://github.com/leoperezlievano/SDR_UN/blob/master/Imagenes%20GITHUB/bot_3d.png)
 
