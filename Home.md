@@ -6,9 +6,9 @@ Bienvenido a SDR_UN wiki, donde encontrará los pasos necesarios para diseñar y
 Características de la Wiki
 En la wiki encontrará las páginas:
 
-01. [Herramientas necesarias para el diseño de PCBs](https://github.com/leoperezlievano/SDR_UN/wiki/Herramientas-Dise%C3%B1o-PCBs)
+01. [Herraminetas y Software para diseño de PCBs](https://github.com/leoperezlievano/SDR_UN/wiki/Herramientas-Dise%C3%B1o-PCBs)
 
-02. [Diseño con software Kicad - freecad](https://github.com/leoperezlievano/SDR_UN/wiki/Dise%C3%B1o-software-kicad-y-freecad)
+02. [Configuracion Onion Omega2](https://github.com/leoperezlievano/SDR_UN/wiki/Dise%C3%B1o-software-kicad-y-freecad)
 
 03. [Programación STM32F722 desde Onion-Omega2](https://github.com/leoperezlievano/SDR_UN/wiki/Programacion-stm32f722)
 
