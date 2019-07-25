@@ -1,10 +1,8 @@
-Welcome to the SDR_UN wiki!
+Bienvenido a SDR_UN wiki, donde encontrará los pasos necesarios para diseñar y poner en funcionamiento un sistema embebido que cuenta con un sistema embebido Onion-Omega2, un microcontrolador STM32F722 y finalmente una FPGA Spartan 6 XC6SLX9.
 
-Bienvenidos
-Bienvenido a SDR_UN wiki, donde encontrará los pasos necesarios para diseñar y poner en funcionamiento una PCB que cuenta con un sistema embebido Onion-Omega2, un microcontrolador STM32F722 y finalmente una FPGA spartan 6
+### Características de la Wiki ###
 
-Características de la Wiki
-En la wiki encontrará las páginas:
+En la wiki encontrará las siguientes páginas:
 
 01. [Herraminetas y Software para diseño de PCBs](https://github.com/leoperezlievano/SDR_UN/wiki/Herramientas-Dise%C3%B1o-PCBs)
 
@@ -20,7 +18,7 @@ Este repositorio se puede clonar como:
 
 Buena travesía!
 
-Autores:
+Colaboradores:
 
 * Cristian Felipe Cadavid Insuasti    cfcadavidin@unal.edu.co
 * Carlos Leonardo Pérez Liévano       clperezl@unal.edu.co
