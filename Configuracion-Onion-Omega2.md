@@ -139,11 +139,11 @@ El protocolo de comunicación entre la ONION y el MCU es JTAG.
 
 Una interfaz JTAG es una interfaz especial de cuatro o cinco pines agregadas a un chip, diseñada de tal manera que varios chips en una tarjeta puedan tener sus líneas JTAG conectadas, Los pines del conector son
 
-TDI (Entrada de Datos de Testeo)
-TDO (Salida de Datos de Testeo)
-TCK (Reloj de Testeo)
-TMS (Selector de Modo de Testeo)
-TRST (Reset de Testeo) es opcional.
+* TDI (Entrada de Datos de Testeo)
+* TDO (Salida de Datos de Testeo)
+* TCK (Reloj de Testeo)
+* TMS (Selector de Modo de Testeo)
+* TRST (Reset de Testeo) es opcional.
 A continuación creamos el archivo de configuración de pines para que la Onion pueda usar el JTAG.
 
 ```
@@ -177,11 +177,17 @@ sudo apt-get install gcc-arm-none-eabi
 sudo apt-get install libnewlib-arm-none-eabi
 ```
 
-Una vez se tengan dichas herramientas, podemos dirigirnos a la carpeta archivos_compilar del repositorio. Donde se encontrarán dos carpetas, una de ejemplos y una segunda con todos los archivos requeridos al momento de compilar un programa para el STM32F4. Podemos dirigirnos a la carpeta:
+Una vez se tengan dichas herramientas, tenemos que descargar el repositorio de chibios
+> https://github.com/ChibiOS/ChibiOS.git
 
-> cd examples/OOP/src
+En donde en demos podemos encontrar ejemplos de blink para programar en c el MCU
 
-Donde se encuentra un archivo "main.cpp" el cual podremos modificar según lo requiera el programa que se esté desarrollando, en nuestro caso es un blink de dos leds, que se encuentran conectados al puerto A en los pines A0 y A1. Para compilar el programa basta con hacer un make en la carpeta "OPP"
+En nuestro repositorio se encuentran dichos ejemplos en:
+
+FALTA LINK
+
+
+Cuando se tenga listo los pines del MCU y todo correctamente se hace make
 
 ```
 cd ..
@@ -192,10 +198,10 @@ Una vez terminada la compilación, dentro de la carpeta bin/ se tendrá el archi
 
 Ahora, se debe enviar el archivo al sistema embebido Onion-Omega2 con ayuda del comando scp
 
-> scp io.elf root@192.168.3.1:
+> scp ch.elf root@192.168.3.1:
 
 
-# Editar los archivos del xc3sprog.cpp
+# Instalar los archivos del xc3sprog.cpp
 
 Realizamos el comando para editar.
 
@@ -225,7 +231,13 @@ y se instala
 
 > root@Omega-xxxx:~# opkg install xc3sprog_2019-06-27-1_mipsel_24kc.ipk
 
-Y todo estará listo camarada :v
+#Otro archivos que se deben guardar en la Onion para programar el micro y FPGA
+
+
+Los archivos que faltan son onion.cfg, cambiar sys.... y script_compilar.sh
+
+
+Y todo estará listo camarada :v 
 
 
 
