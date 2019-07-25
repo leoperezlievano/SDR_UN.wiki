@@ -50,11 +50,11 @@ Una ves aqui se con construye el menu config con
 
 Donde en el menu desplegable que aparece se deben agregar lo siguiente:
 
-Para Target System, seleccionar MediaTek Ralink MIPS
-Para Subtarget, seleccionar MT7688 based boards
-Para Target Profile, seleccionar Multiple Devices
-Un nuevo ítem aparecerá sobre el menú principal, Target Devices
-Para Target Devices, seleccionar Onion Omega2 and Onion Omega2+
+* Para Target System, seleccionar MediaTek Ralink MIPS
+* Para Subtarget, seleccionar MT7688 based boards
+* Para Target Profile, seleccionar Multiple Devices
+* Un nuevo ítem aparecerá sobre el menú principal, Target Devices
+* Para Target Devices, seleccionar Onion Omega2 and Onion Omega2+
 
 También no olvidar en Utilities agregar o seleccionar openocd 
 
