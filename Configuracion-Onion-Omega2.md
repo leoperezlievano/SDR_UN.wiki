@@ -195,6 +195,37 @@ Ahora, se debe enviar el archivo al sistema embebido Onion-Omega2 con ayuda del 
 > scp io.elf root@192.168.3.1:
 
 
+# Editar los archivos del xc3sprog.cpp
+
+Realizamos el comando para editar.
+
+> xc3sprog-2019-06-27$ gedit xc3sprog.cpp
+
+Eliminar
+
+> #include "ioftdi.h"
+
+HACER MAKE V=s en /source.
+
+Con esto, debería generar el archivo ./xc3sprog_2019-06-27-1_mipsel_24kc.ipk
+
+Luego se busca el archivo
+
+> find -iname *.ipk | grep xc3sprog
+
+Se envía por scp a la onion.
+
+> scp xc3sprog_2019-06-27-1_mipsel_24kc.ipk root@192.168.3.1:
+
+Luego se entra a la onion por ssh.
+
+> :~$ ssh root@192.168.3.1
+
+y se instala
+
+> root@Omega-xxxx:~# opkg install xc3sprog_2019-06-27-1_mipsel_24kc.ipk
+
+Y todo estará listo camarada :v
 
 
 
