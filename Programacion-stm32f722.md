@@ -46,13 +46,32 @@ En el segundo case agregar lo siguiente
          break;
 ```
 
+Guardar el archivo y dirigirse a /source y hacer make.
 
+> make 
 
+Los siguientes pasos es por si se saltaron lo anterior e instalaron todos los archivos en la onion anteriormente
 
+En la onion ejecutar
+En caso de tener otro openocd.ipk se remueve con el siguiente comando.
+> root@Omega-xxxx:~# rm openocd_v0.10.0-1_mipsel_24kc.ipk
 
+Si ya se había instalado con anterioridad se debe borrar la instalación en caso de no saber comandos en opkg puede buscarlos de la siguiente manera.
+> root@Omega-xxxx:~# opkg --help
+Para remover cualquier instalación solo basta con ejecutar el siguiente código.
+> root@Omega-xxxx:~# opkg remove openocd
+Luego volver a instalar el openocd
 
+> root@Omega-xxxx:~# opkg install openocd_v0.10.0-1_mipsel_24kc.ipk 
 
+# Herramientas para programación STM32F722
 
+Con el Openocd instalado y configurado, se debe crear el archivo binario con el cual se debe programar el microcontrolador STM32F446, es así como debemos instalar una cadena de herramientas con los siguientes comandos:
+
+> sudo apt-get install build-essential 
+> sudo apt-get install git binutils-arm-none-eabi
+> sudo apt-get install gcc-arm-none-eabi
+> sudo apt-get install libnewlib-arm-none-eabi
 
 
 
