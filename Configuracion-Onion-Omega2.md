@@ -1,4 +1,4 @@
-# Actualizacion del Firmware
+## Actualizacion del Firmware
 
 Antes de realizar la compilación cruzada se debe actualizar el firmware de la Onion Omega a la version mas actual ya que esta viene por lo general desactualizada.
 
@@ -6,47 +6,47 @@ Se puede actualizar de dos formas diferentes una puede ser mediante la coneccion
 
 https://docs.onion.io/omega2-docs/first-time-setup.html
 
-la otra opción es por consola directamente en la onion con ayuda de protocolo serial, donde se envia el archivo .bin a la onion por ssh y se instala. Para ver el proceso detallado se puede dirigir al siguiente link:
+La otra opción es directamente por consola en la Omega con ayuda de protocolo serial, donde se envia el archivo .bin a la onion por ssh y se instala. Para ver el proceso detallado se puede dirigir al siguiente link:
 
 https://docs.onion.io/omega2-docs/updating-the-omega-using-console.html
 
-# Compilación cruzada para el omega 
+## Compilación cruzada para Onion Omega2/Omega2+
 
-La compilación cruzada solo significa compilar un ejecutable destinado a una plataforma que es diferente de aquella en la que se realiza la compilación. En este caso, utilizará la computadora, que probablemente se ejecuta en el conjunto de instrucciones x86, para compilar un archivo ejecutable para Omega.
+La compilación cruzada solo significa compilar un ejecutable destinado a una plataforma que es diferente de aquella en la que se realiza la compilación. En este caso, utilizará la computadora, que probablemente se ejecuta en el conjunto de instrucciones x86, para compilar un archivo ejecutable para Onion Omega2/Omega2+.
 
-Para programar el micro STM32F722 y la FPGA spartan 6 es necesario contar con la cadena de herramientas para usar el protocolo JTAG, en este caso se utilizo el programa OPENOCD y xc3sprog incluido dentro del openocd.
+Para programar el micro STM32F722 y la FPGA Spartan 6 es necesario contar con la cadena de herramientas para usar el protocolo JTAG, en este caso se utilizo el programa openocd y xc3sprog incluido dentro mismo openocd.
 
 Por lo tanto lo primero es descargar dichas herramientas e instalarlas las cuales se pueden hacer con las siguientes instrucciones.
 
-> sudo apt-get install -y git wget subversion build-essential libncurses5-dev zlib1g-dev gawk flex quilt git-core unzip libssl-dev python-dev python-pip libxml-parser-perl
+```sudo apt-get install -y git wget subversion build-essential libncurses5-dev zlib1g-dev gawk flex quilt git-core unzip libssl-dev python-dev python-pip libxml-parser-perl```
 
-Una ves se tenga instalado lo anterior se procede a instalar el Openocd, para esto debemos descargar el siguiente repositorio:
+Una vez se tenga instalado lo anterior se procede a instalar el Openocd, para esto debemos descargar el siguiente repositorio:
 
-> git clone https://github.com/OnionIoT/source.git
+```git clone https://github.com/OnionIoT/source.git```
 
 Luego nos ubicamos en la carpeta source 
 
-> cd source
+```cd source```
 
 Ahora se debe realizar una actualización de los feeds, que se hace con el comando:
 
-> scripts/feeds update -a
+```scripts/feeds update -a```
 
 Luego de esto, instalamos la herramienta openocd para que se encuentre disponible dentro de la configuración del kernel.
 
-> scripts/feeds install openocd
+```scripts/feeds install openocd```
 
 En ocasiones se tienen inconvenientes con el repositorio por defecto del Openocd, por tal razón se debe modificar el archivo Makefile presente en la carpeta feeds con el siguiente comando:
 
-> gedit feeds/packages/utils/openocd/Makefile
+```gedit feeds/packages/utils/openocd/Makefile```
 
 Basta con cambiar la dirección url que viene por defecto por la siguiente:
 
-> PKG_SOURCE_URL:=http://repo.or.cz/r/openocd.git
+```PKG_SOURCE_URL:=http://repo.or.cz/r/openocd.git```
 
-Una ves aqui se con construye el menu config con 
+Una vez aquí se con construye el menuconfig con:
 
-> make menuconfig
+```make menuconfig```
 
 ![openocd_1.png](https://github.com/leoperezlievano/SDR_UN/blob/master/Imagenes%20GITHUB/openocd_1.png)
 
@@ -60,80 +60,76 @@ Donde en el menu desplegable que aparece se deben agregar lo siguiente:
 
 También no olvidar en Utilities agregar o seleccionar openocd 
 
-Por último guarde y salve la configuración y haga make.
-
-> make
-
-Si tiene un procesador que pueda manejar varios hilos, puede usar el siguiente comando:
-
-> make -j8
-
-Donde el 8 define el numero de compilaciones que se ejecutan simultáneamente esto puede tardar entre 30 minutos y más.
-
-Para mayor información dirigirse a https://docs.onion.io/omega2-docs/cross-compiling.html
-
-
-## Antes de seguir para el STM32F722 y la FPGA se deben agregar y modificar ciertas herramientas y archivos en el OPENOCD lo cual se encuentra en los siguientes links; se recomienda hacer esto antes de proseguir.
+NOTA: Antes de seguir para el STM32F722 y la FPGA se deben agregar y modificar ciertas herramientas y archivos en el OPENOCD lo cual se encuentra en los siguientes links; se recomienda hacer esto antes de proseguir.
 
 [Programación STM32F722 desde Onion-Omega2](https://github.com/leoperezlievano/SDR_UN/wiki/Programacion-stm32f722)
 
 [Configuración FPGA X9 desde Onion-Omega2](https://github.com/leoperezlievano/SDR_UN/wiki/Configuraci%C3%B3n-FPGA)
 
+Por último guarde y salve la configuración y haga make.
 
-#  Envío de los archivos openocd a la onion para instalarlos.
+```make```
+
+Si tiene un procesador que pueda manejar varios hilos, puede usar el siguiente comando:
+
+```make -j8```
+
+Donde el 8 define el numero de compilaciones que se ejecutan simultáneamente esto puede tardar entre 30 minutos y más.
+
+Para mayor información dirigirse a https://docs.onion.io/omega2-docs/cross-compiling.html
+
+##  Envío de los archivos openocd a la onion para instalarlos.
 
 Una vez modificador para STM32F722 Y FPGA se debe realizar lo siguiente en la onion.
 
 Dado que el sistema embebido Onion-Omega2 utiliza OpenWrt, es posible enviar los programas en archivos .ipk para su instalación con ayuda del comando "opkg". dicho esto, se procede a enviar el archivo .ipk del openocd, para ello lo ubicamos con el comando:
 
-> find -iname *.ipk | grep openocd
+```find -iname *.ipk | grep openocd```
 
 Nos debemos conectar al wifi del sistema embebido Onion omega2 y a continuación se envia el archivo al embebido con ayuda del comando scp:
 
-> scp openocd_v0.9.0-1_mipsel_24kc.ipk root@192.168.3.1:
+```scp openocd_v0.9.0-1_mipsel_24kc.ipk root@192.168.3.1:```
 
 La contraseña por defecto del omega2+ es: onioneer, el archivo quedará guardado en la carpeta /root del Onion-Omega2.
 
 Una vez enviado el archivo, nos conectamos por medio de "ssh" al Omega2 con el comando:
 
-> ssh root@192.168.3.1
+```ssh root@192.168.3.1```
 
 A continuación nos situamos en la carpeta root
 
-> cd /root
+```cd /root```
 
 Y continuamos con la instalación de la herramienta OpenOCD en la Onion Omega con el comando:
 
-> opkg install openocd_v0.9.0-1_mipsel_24kc.ipk
+```opkg install openocd_v0.9.0-1_mipsel_24kc.ipk```
  
 Lo más probable es que al momento de instalar el openocd, hagan falta librerías las cuales también se deben enviar a a la Onion para su posterior instalación, estas librerías son:
 
-```
-libusb-1.0
+```libusb-1.0
 libusb-compat
 libftdi1
-hidapi
-```
+hidapi```
 
 Dichas librerías deben buscarse dentro de la carpeta clonada del repositorio de OnionIoT, con el siguiente comando
 
-> find -iname *.ipk | grep <librería>
+```find -iname *.ipk | grep <librería>```
 
 A medida que cada una de las librerías es identificada, se envían a la Onion usando scp.
 
-> scp <archivo> root@192.168.3.1:
+```scp <archivo> root@192.168.3.1:```
 
 Una vez, se hayan encontrado y enviado las librerías requeridas, nos conectamos por medio de ssh con la Onion
 
-> ssh root@192.168.3.1
+```ssh root@192.168.3.1```
 
 Y procedemos con la instalación de cada una ellas que por defecto debe estar en la carpeta root
 
-> opkg install <librería>
+```opkg install <librería>```
 
 Una vez realizada la instalación, se deben configurar varios archivos, con el fin de adaptarlos a nuestro caso particular. Conectarse al embebido Onion-Omega2 por ssh
 
-> ssh root@912.168.3.1
+```ssh root@912.168.3.1```
 
 Ingresar la contraseña que por defecto es "onioneer".
 
@@ -148,8 +144,7 @@ Una interfaz JTAG es una interfaz especial de cuatro o cinco pines agregadas a u
 * TRST (Reset de Testeo) es opcional.
 A continuación creamos el archivo de configuración de pines para que la Onion pueda usar el JTAG.
 
-```
-cd /usr/share/openocd/scripts/interface
+```cd /usr/share/openocd/scripts/interface
 cp sysfsgpio-raspberrypi.cfg sysfsgpio-onion.cfg
 ```
 
