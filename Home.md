@@ -8,7 +8,7 @@ En la wiki encontrará las páginas:
 
 01. [Herraminetas y Software para diseño de PCBs](https://github.com/leoperezlievano/SDR_UN/wiki/Herramientas-Dise%C3%B1o-PCBs)
 
-02. [Configuracion Onion Omega2](https://github.com/leoperezlievano/SDR_UN/wiki/Dise%C3%B1o-software-kicad-y-freecad)
+02. [Configuracion Onion Omega2](https://github.com/leoperezlievano/SDR_UN/wiki/Configuracion-Onion-Omega2)
 
 03. [Programación STM32F722 desde Onion-Omega2](https://github.com/leoperezlievano/SDR_UN/wiki/Programacion-stm32f722)
 
