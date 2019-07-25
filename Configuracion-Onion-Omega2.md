@@ -70,7 +70,14 @@ Para mayor información dirigirse a https://docs.onion.io/omega2-docs/cross-comp
 
 
 
-###  Envío de los archivos openocd a la onion para instalarlos.
+#  Envío de los archivos openocd a la onion para instalarlos.
+
+## Antes de explicar para el STM32F722 y la FPGA se deben agregar y modificar ciertas herramientas y archivos en el OPENOCD lo cual se encuentra en los siguientes links; se recomienda hacer esto antes de proseguir.
+
+[Programación STM32F722 desde Onion-Omega2](https://github.com/leoperezlievano/SDR_UN/wiki/Programacion-stm32f722)
+
+[Configuración FPGA X9 desde Onion-Omega2](https://github.com/leoperezlievano/SDR_UN/wiki/Configuraci%C3%B3n-FPGA)
+
 
 
 
