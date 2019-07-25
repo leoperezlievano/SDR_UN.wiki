@@ -1,6 +1,6 @@
 # Modificacion y Agrego del xc3sprog para la FPGA en el Openocd
 
-Descargar la carpeta del xc3sprog https://github.com/fabianupn/FabianRuizEmbebidos/tree/master/programacion 
+El xc3sprog se puede encontrar https://github.com/leoperezlievano/SDR_UN/tree/master/SW 
 Luego pegarla en la siguiente dirección.
 
 > cd source/package/feeds/package
@@ -49,6 +49,10 @@ endif(LIBFTD2XX_FOUND)
 ```
 
 Luego en la parte donde están las adiciones de librerías 
+
+
+![openocd_1.png](https://github.com/leoperezlievano/SDR_UN/blob/master/Imagenes%20GITHUB/openocd_1.png)
+
 
 ```
 add_library(xc3sproglib  STATIC sysfs.cpp ioftdi.cpp iofx2.cpp 
