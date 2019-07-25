@@ -13,8 +13,7 @@ allí en Utilities y adicionar xc3sprog y ejecutar el Make
 
 > make
 
-FALTA FOTO
-
+![xc3sprog_openocd.png](https://github.com/leoperezlievano/SDR_UN/blob/master/Imagenes%20GITHUB/xc3sprog_openocd.png)
 
 Al realizar el make se generara error los cuales se corregirán paso a paso, para visualizar los errores al hacer make se usa el comando. $ make V=s
 
@@ -49,9 +48,6 @@ endif(LIBFTD2XX_FOUND)
 ```
 
 Luego en la parte donde están las adiciones de librerías 
-
-
-![openocd_1.png](https://github.com/leoperezlievano/SDR_UN/blob/master/Imagenes%20GITHUB/openocd_1.png)
 
 
 ```
