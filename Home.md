@@ -22,9 +22,9 @@ Buena travesía!
 
 Autores:
 
-Cristian Felipe Cadavid Insuasti    cfcadavidin@unal.edu.co
-Carlos Leonardo Pérez Liévano       clperezl@unal.edu.co
-Juan Sebastián Chávez Martínez      jschavezm@unal.edu.co
+* Cristian Felipe Cadavid Insuasti    cfcadavidin@unal.edu.co
+* Carlos Leonardo Pérez Liévano       clperezl@unal.edu.co
+* Juan Sebastián Chávez Martínez      jschavezm@unal.edu.co
 
 
 
