@@ -70,11 +70,9 @@ Para mayor información dirigirse a https://docs.onion.io/omega2-docs/cross-comp
 
 
 
+###  Envío de los archivos openocd a la onion para instalarlos.
 
 
 
 
 
-
-
-https://docs.onion.io/omega2-docs/cross-compiling.html
