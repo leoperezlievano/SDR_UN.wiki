@@ -72,11 +72,12 @@ Luego volver a instalar el openocd
 
 Con el Openocd instalado y configurado, se debe crear el archivo binario con el cual se debe programar el microcontrolador STM32F446, es así como debemos instalar una cadena de herramientas con los siguientes comandos:
 
-> sudo apt-get install build-essential 
-> sudo apt-get install git binutils-arm-none-eabi
-> sudo apt-get install gcc-arm-none-eabi
-> sudo apt-get install libnewlib-arm-none-eabi
-
+```
+sudo apt-get install build-essential 
+sudo apt-get install git binutils-arm-none-eabi
+sudo apt-get install gcc-arm-none-eabi
+sudo apt-get install libnewlib-arm-none-eabi
+```
 
 
 
