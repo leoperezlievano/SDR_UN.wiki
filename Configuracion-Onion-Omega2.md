@@ -48,6 +48,8 @@ Una ves aqui se con construye el menu config con
 
 > make menuconfig
 
+![openocd_1.png](https://github.com/leoperezlievano/SDR_UN/blob/master/Imagenes%20GITHUB/openocd_1.png)
+
 Donde en el menu desplegable que aparece se deben agregar lo siguiente:
 
 * Para Target System, seleccionar MediaTek Ralink MIPS
