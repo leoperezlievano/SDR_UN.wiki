@@ -57,9 +57,13 @@ En caso de tener otro openocd.ipk se remueve con el siguiente comando.
 > root@Omega-xxxx:~# rm openocd_v0.10.0-1_mipsel_24kc.ipk
 
 Si ya se había instalado con anterioridad se debe borrar la instalación en caso de no saber comandos en opkg puede buscarlos de la siguiente manera.
+
 > root@Omega-xxxx:~# opkg --help
+
 Para remover cualquier instalación solo basta con ejecutar el siguiente código.
+
 > root@Omega-xxxx:~# opkg remove openocd
+
 Luego volver a instalar el openocd
 
 > root@Omega-xxxx:~# opkg install openocd_v0.10.0-1_mipsel_24kc.ipk 
