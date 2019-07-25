@@ -54,7 +54,7 @@ Para Target Profile, seleccionar Multiple Devices
 Un nuevo ítem aparecerá sobre el menú principal, Target Devices
 Para Target Devices, seleccionar Onion Omega2 and Onion Omega2+
 
-Tambien no olvidar en Utilities agregar o seleccionar openocd 
+También no olvidar en Utilities agregar o seleccionar openocd 
 
 Por último guarde y salve la configuración y haga make.
 
@@ -87,18 +87,21 @@ Dado que el sistema embebido Onion-Omega2 utiliza OpenWrt, es posible enviar los
 Nos debemos conectar al wifi del sistema embebido Onion omega2 y a continuación se envia el archivo al embebido con ayuda del comando scp:
 
 > scp openocd_v0.9.0-1_mipsel_24kc.ipk root@192.168.3.1:
+
 La contraseña por defecto del omega2+ es: onioneer, el archivo quedará guardado en la carpeta /root del Onion-Omega2.
 
 Una vez enviado el archivo, nos conectamos por medio de "ssh" al Omega2 con el comando:
 
 > ssh root@192.168.3.1
+
 A continuación nos situamos en la carpeta root
 
 > cd /root
 
 Y continuamos con la instalación de la herramienta OpenOCD en la Onion Omega con el comando:
 
-> opkg install openocd_v0.9.0-1_mipsel_24kc.ipk 
+> opkg install openocd_v0.9.0-1_mipsel_24kc.ipk
+ 
 Lo más probable es que al momento de instalar el openocd, hagan falta librerías las cuales también se deben enviar a a la Onion para su posterior instalación, estas librerías son:
 
 ```
@@ -111,18 +114,23 @@ hidapi
 Dichas librerías deben buscarse dentro de la carpeta clonada del repositorio de OnionIoT, con el siguiente comando
 
 > find -iname *.ipk | grep <librería>
+
 A medida que cada una de las librerías es identificada, se envían a la Onion usando scp.
 
 > scp <archivo> root@192.168.3.1:
+
 Una vez, se hayan encontrado y enviado las librerías requeridas, nos conectamos por medio de ssh con la Onion
 
 > ssh root@192.168.3.1
+
 Y procedemos con la instalación de cada una ellas que por defecto debe estar en la carpeta root
 
 > opkg install <librería>
+
 Una vez realizada la instalación, se deben configurar varios archivos, con el fin de adaptarlos a nuestro caso particular. Conectarse al embebido Onion-Omega2 por ssh
 
 > ssh root@912.168.3.1
+
 Ingresar la contraseña que por defecto es "onioneer".
 
 El protocolo de comunicación entre la ONION y el MCU es JTAG.
@@ -134,7 +142,7 @@ TDO (Salida de Datos de Testeo)
 TCK (Reloj de Testeo)
 TMS (Selector de Modo de Testeo)
 TRST (Reset de Testeo) es opcional.
-A continuación creamos el archivo de configuración de pines para que la onion pueda usar el JTAG.
+A continuación creamos el archivo de configuración de pines para que la Onion pueda usar el JTAG.
 
 ```
 cd /usr/share/openocd/scripts/interface
@@ -144,6 +152,7 @@ cp sysfsgpio-raspberrypi.cfg sysfsgpio-onion.cfg
 Ahora se debe modificar el archivo asignado los pines adecuados según el esquemático de la tarjeta para "tck tms tdi tdo" y adicionalmente para "trst"
 
 > vi sysfsgpio-onion.cfg
+
 Para nuestro caso, tms -> 11, tdi -> 2, tck -> 3, tdo -> 17 y trst -> 16. Luego de tener el archivo de configuración, creamos el archivo con la configuración del STM32f4 que estamos empleando con los siguientes comandos:
 
 ```
@@ -152,24 +161,31 @@ cp stm32f4x.cfg stm32f446.cfg
 vi 
 stm32f446.cfg
 ```
+
 Con el editor VI, se debe buscar la línea que tiene la variable "set _BSTAPID1" y colocar el id 0x06421041 que es el que corresponde a nuestro microcontrolador STM32F446.
 
-## HERRAMIENTAS PARA PROGRAMACIÓN STM32F4
+# Herramientas para programación STM32F4
+
 Con el Openocd instalado y configurado, se debe crear el archivo binario con el cual se debe programar el microcontrolador STM32F446, es así como debemos instalar una cadena de herramientas con los siguientes comandos:
+
 ```
 sudo apt-get install build-essential 
 sudo apt-get install git binutils-arm-none-eabi
 sudo apt-get install gcc-arm-none-eabi
 sudo apt-get install libnewlib-arm-none-eabi
 ```
+
 Una vez se tengan dichas herramientas, podemos dirigirnos a la carpeta archivos_compilar del repositorio. Donde se encontrarán dos carpetas, una de ejemplos y una segunda con todos los archivos requeridos al momento de compilar un programa para el STM32F4. Podemos dirigirnos a la carpeta:
 
 > cd examples/OOP/src
+
 Donde se encuentra un archivo "main.cpp" el cual podremos modificar según lo requiera el programa que se esté desarrollando, en nuestro caso es un blink de dos leds, que se encuentran conectados al puerto A en los pines A0 y A1. Para compilar el programa basta con hacer un make en la carpeta "OPP"
+
 ```
 cd ..
 make
 ```
+
 Una vez terminada la compilación, dentro de la carpeta bin/ se tendrá el archivo binario necesario para programar el STM32F446 tanto en formato .hex como en formato .elf Se recomienda usar el archivo con formato *.elf
 
 Ahora, se debe enviar el archivo al sistema embebido Onion-Omega2 con ayuda del comando scp
