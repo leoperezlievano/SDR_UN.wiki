@@ -95,6 +95,7 @@ Una vez enviado el archivo, nos conectamos por medio de "ssh" al Omega2 con el c
 A continuación nos situamos en la carpeta root
 
 > cd /root
+
 Y continuamos con la instalación de la herramienta OpenOCD en la Onion Omega con el comando:
 
 > opkg install openocd_v0.9.0-1_mipsel_24kc.ipk 
