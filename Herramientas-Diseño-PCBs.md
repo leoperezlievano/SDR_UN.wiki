@@ -37,7 +37,13 @@ A continuación se muestra el resultado final del diseño del PCB usando PCBnew 
 
 La siguiente figura muestra como quedó la capa F de nuestra PCB, corespondiente a la capa principal, donde se encuentra ubicada la FPGA, la ONION, los pin headers, puerto USB Host, switch de reset para el MCU, FPGA y ONION, los led's del MCU y la FPGA.
 
-![holaaaaaaaa](https://github.com/leoperezlievano/SDR_UN/blob/master/Imagenes%20GITHUB/top.png)
+![Vista_Top_pcb](https://github.com/leoperezlievano/SDR_UN/blob/master/Imagenes%20GITHUB/top.png)
+
+![Vista_Top_pcb_3d](https://github.com/leoperezlievano/SDR_UN/blob/master/Imagenes%20GITHUB/top_3d.png)
+
+![Vista_bot_pcb](https://github.com/leoperezlievano/SDR_UN/blob/master/Imagenes%20GITHUB/bot.png)
+
+![Vista_bot_pcb_3d](https://github.com/leoperezlievano/SDR_UN/blob/master/Imagenes%20GITHUB/bot_3d.png)
 
 
 
