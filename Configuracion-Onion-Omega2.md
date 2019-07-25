@@ -14,4 +14,67 @@ https://docs.onion.io/omega2-docs/updating-the-omega-using-console.html
 
 La compilación cruzada solo significa compilar un ejecutable destinado a una plataforma que es diferente de aquella en la que se realiza la compilación. En este caso, utilizará la computadora, que probablemente se ejecuta en el conjunto de instrucciones x86, para compilar un archivo ejecutable para Omega.
 
+Para programar el micro STM32F722 y la FPGA spartan 6 es necesario contar con la cadena de herraminetas para usar el protocolo JTAG, en este caso se utilizo el programa OPENOCD y xc3sprog incluido dentro del openocd.
+
+Por lo tanto lo primero es descargar dichas herramientas e instalarlas las cuales se pueden hacer con las siguientes instrucciones.
+
+> sudo apt-get install -y git wget subversion build-essential libncurses5-dev zlib1g-dev gawk flex quilt git-core unzip libssl-dev python-dev python-pip libxml-parser-perl
+
+Una ves se tenga instalado lo anterior se procede a instalar el Openocd, para esto debemos descargar el siguiente repositorio:
+
+> git clone https://github.com/OnionIoT/source.git
+
+Luego nos ubicamos en la carpeta source 
+
+> cd source
+
+Ahora se debe realizar una actualización de los feeds, que se hace con el comando:
+
+> scripts/feeds update -a
+
+Luego de esto, instalamos la herramienta openocd para que se encuentre disponible dentro de la configuración del kernel.
+
+> scripts/feeds install openocd
+En ocasiones se tienen inconvenientes con el repositorio por defecto del Openocd, por tal razón se debe modificar el archivo Makefile presente en la carpeta feeds con el siguiente comando:
+
+> gedit feeds/packages/utils/openocd/Makefile
+Basta con cambiar la dirección url que viene por defecto por la siguiente:
+
+> PKG_SOURCE_URL:=http://repo.or.cz/r/openocd.git
+
+Una ves aqui se con construye el menu config con 
+
+> make menuconfig
+
+Donde en el menu desplegable que aparece se deben agregar lo siguiente:
+
+Para Target System, seleccionar MediaTek Ralink MIPS
+Para Subtarget, seleccionar MT7688 based boards
+Para Target Profile, seleccionar Multiple Devices
+Un nuevo ítem aparecerá sobre el menú principal, Target Devices
+Para Target Devices, seleccionar Onion Omega2 and Onion Omega2+
+
+Tambien no olvidar en Utilities agregar o seleccionar openocd 
+
+Por último guarde y salve la configuración y haga make.
+
+> make
+
+Si tiene un procesador que pueda manejar varios hilos, puede usar el siguiente comando:
+
+> make -j8
+
+Donde el 8 define el numero de compilaciones que se ejecutan simultáneamente esto puede tardar entre 30 minutos y más.
+
+Para mayor información dirigirse a https://docs.onion.io/omega2-docs/cross-compiling.html
+
+
+
+
+
+
+
+
+
+
 https://docs.onion.io/omega2-docs/cross-compiling.html
