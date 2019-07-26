@@ -1,5 +1,3 @@
-# Modificacion y Agrego del xc3sprog para la FPGA en el Openocd
-
 La carpeta de xc3sprog se puede encontrar https://github.com/leoperezlievano/SDR_UN/tree/master/SW 
 Luego pegarla en la siguiente dirección.
 
@@ -182,9 +180,3 @@ const int TDOPin = 17;
 eliminar 
 
 > #include "ioftdi.h"
-
-Volver a /Source y hacer MAKE V=s donde ya se deberia generar el ./xc3sprog_2019-06-27-1_mipsel_24kc.ipk
-
-//////////////////////
-
-find -iname *.ipk | grep xc3sprog
