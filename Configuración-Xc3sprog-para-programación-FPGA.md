@@ -168,7 +168,7 @@ const int TMSPin = 4;
 const int TCKPin = 17;
 const int TDOPin = 27;
 ```
-cambiar por 
+Cambiar por los pines correspondientes a la cadena JTAG conectada a la Onion Omega 2. En nuestro caso:
 ```
 const int TDIPin = 2;
 const int TMSPin = 11;
