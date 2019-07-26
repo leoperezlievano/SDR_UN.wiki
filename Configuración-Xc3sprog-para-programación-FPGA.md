@@ -5,7 +5,7 @@ Luego pegarla en la siguiente dirección.
 
 Está lo que hace es descargar el repositorio git. Devolverse a source y ejecutar
 
-> make manuconfig
+> make menuconfig
 
 allí en Utilities y adicionar xc3sprog y ejecutar el Make 
 
