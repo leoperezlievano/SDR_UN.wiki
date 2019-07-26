@@ -53,5 +53,8 @@ La siguiente figura muestra la PCB en 3D de la capa bottom de la PCB.
 
 ![Vista_bot_pcb_3d](https://github.com/leoperezlievano/SDR_UN/blob/master/Imagenes%20GITHUB/bot_3d.png)
 
+Por último, la siguiente figura es una pequeña animación de la la placa física terminada ejecutando la función más básica con cada uno de los elementos, microprocesador, microcontrolador y FPGA: encender y apagar un led.
+
+![Vista_bot_pcb_3d](https://github.com/leoperezlievano/SDR_UN/blob/master/Imagenes%20GITHUB/Animacion.gif)
 
 
