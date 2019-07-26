@@ -8,9 +8,9 @@ En la wiki encontrará las siguientes páginas:
 
 02. [Configuracion Onion Omega2](https://github.com/leoperezlievano/SDR_UN/wiki/Configuracion-Onion-Omega2)
 
-03. [Programación STM32F722 desde Onion-Omega2](https://github.com/leoperezlievano/SDR_UN/wiki/Programacion-stm32f722)
+03. [Programación STM32F722 para Onion-Omega2](https://github.com/leoperezlievano/SDR_UN/wiki/Programacion-stm32f722)
 
-04. [Configuración FPGA X9 desde Onion-Omega2](https://github.com/leoperezlievano/SDR_UN/wiki/Configuraci%C3%B3n-FPGA)
+04. [Configuración FPGA X6 para Onion-Omega2](https://github.com/leoperezlievano/SDR_UN/wiki/Configuraci%C3%B3n-Xc3sprog-para-programaci%C3%B3n-FPGA)
 
 Este repositorio se puede clonar como:
 
