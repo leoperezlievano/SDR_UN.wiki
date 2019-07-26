@@ -190,19 +190,13 @@ NOTA: Se recomienda, en el proceso de prototipado, primero probar el uncionamien
 
 ## Instalar los archivos del xc3sprog.cpp
 
-Realizamos el comando para editar.
+Despues de hacer los cambios descritos en https://github.com/leoperezlievano/SDR_UN/wiki/Configuraci%C3%B3n-Xc3sprog-para-programaci%C3%B3n-FPGA se procede a realizar make:
 
-> xc3sprog-2019-06-27$ gedit xc3sprog.cpp
-
-Eliminar
-
-> #include "ioftdi.h"
-
-HACER MAKE V=s en /source.
+> make
 
 Con esto, debería generar el archivo ./xc3sprog_2019-06-27-1_mipsel_24kc.ipk
 
-Luego se busca el archivo
+Se busca el archivo:
 
 > find -iname *.ipk | grep xc3sprog
 
@@ -210,30 +204,18 @@ Se envía por scp a la onion.
 
 > scp xc3sprog_2019-06-27-1_mipsel_24kc.ipk root@192.168.3.1:
 
-Luego se entra a la onion por ssh.
+Luego se entra a la onion por ssh:
 
 > :~$ ssh root@192.168.3.1
 
-y se instala
+Y se instala el paquete:
 
 > root@Omega-xxxx:~# opkg install xc3sprog_2019-06-27-1_mipsel_24kc.ipk
 
-#Otro archivos que se deben guardar en la Onion para programar el micro y FPGA
+## Archivos para configurar STM32F7 y Spartan 6
 
+Ubicar todos los archivos en https://github.com/leoperezlievano/SDR_UN/tree/master/SW/Omega_files/src en el directorio raíz de la Onion Omega 2. El archivo _ch.elf_ será cargado al STM32F722 y el archivo _system.bit_ a la FPGA Spartan 6, para cargarlos se ejecuta el script correspondiente:
 
-Los archivos que faltan son onion.cfg, cambiar sys.... y script_compilar.sh
-
-
-Y todo estará listo camarada :v 
-
-
-
-
-
-
-
-
-
-
+> sh script_programa.sh
 
 
