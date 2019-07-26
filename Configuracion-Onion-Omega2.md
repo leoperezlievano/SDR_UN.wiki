@@ -106,10 +106,10 @@ Y continuamos con la instalación de la herramienta OpenOCD en la Onion Omega co
  
 Lo más probable es que al momento de instalar el openocd, hagan falta librerías las cuales también se deben enviar a a la Onion para su posterior instalación, estas librerías son:
 
-```libusb-1.0
-libusb-compat
-libftdi1
-hidapi```
+* libusb-1.0
+* libusb-compat
+* libftdi1
+* hidapi
 
 Dichas librerías deben buscarse dentro de la carpeta clonada del repositorio de OnionIoT, con el siguiente comando
 
@@ -144,7 +144,8 @@ Una interfaz JTAG es una interfaz especial de cuatro o cinco pines agregadas a u
 * TRST (Reset de Testeo) es opcional.
 A continuación creamos el archivo de configuración de pines para que la Onion pueda usar el JTAG.
 
-```cd /usr/share/openocd/scripts/interface
+```
+cd /usr/share/openocd/scripts/interface
 cp sysfsgpio-raspberrypi.cfg sysfsgpio-onion.cfg
 ```
 
@@ -152,18 +153,9 @@ Ahora se debe modificar el archivo asignado los pines adecuados según el esquem
 
 > vi sysfsgpio-onion.cfg
 
-Para nuestro caso, tms -> 11, tdi -> 2, tck -> 3, tdo -> 17 y trst -> 16. Luego de tener el archivo de configuración, creamos el archivo con la configuración del STM32f4 que estamos empleando con los siguientes comandos:
+Para nuestro caso, tms -> 11, tdi -> 2, tck -> 3, tdo -> 17 y trst -> 16.
 
-```
-cd /usr/share/openocd/scripts/target
-cp stm32f4x.cfg stm32f446.cfg
-vi 
-stm32f446.cfg
-```
-
-Con el editor VI, se debe buscar la línea que tiene la variable "set _BSTAPID1" y colocar el id 0x06421041 que es el que corresponde a nuestro microcontrolador STM32F446.
-
-# Herramientas para programación STM32F4
+# Herramientas para programación STM32F7
 
 Con el Openocd instalado y configurado, se debe crear el archivo binario con el cual se debe programar el microcontrolador STM32F446, es así como debemos instalar una cadena de herramientas con los siguientes comandos:
 
@@ -174,20 +166,15 @@ sudo apt-get install gcc-arm-none-eabi
 sudo apt-get install libnewlib-arm-none-eabi
 ```
 
-Una vez se tengan dichas herramientas, tenemos que descargar el repositorio de chibios
-> https://github.com/ChibiOS/ChibiOS.git
+Una vez se tengan dichas herramientas tenemos que descargar el repositorio de ChibiOS
 
-En donde en demos podemos encontrar ejemplos de blink para programar en c el MCU
+```https://github.com/ChibiOS/ChibiOS.git```
 
-En nuestro repositorio se encuentran dichos ejemplos en:
+En donde en demos podemos encontrar ejemplos de blink para programar en c el MCU. En nuestro repositorio se encuentran dichos ejemplos [aquí](https://github.com/leoperezlievano/SDR_UN/tree/master/SW/STM32F7_Blink).
 
-FALTA LINK
-
-
-Cuando se tenga listo los pines del MCU y todo correctamente se hace make
+Cuado se hayan configurado correctamente lo pines de salida del microcrontrolador, se procede a generar el archivo binario:
 
 ```
-cd ..
 make
 ```
 
@@ -195,10 +182,13 @@ Una vez terminada la compilación, dentro de la carpeta bin/ se tendrá el archi
 
 Ahora, se debe enviar el archivo al sistema embebido Onion-Omega2 con ayuda del comando scp
 
-> scp ch.elf root@192.168.3.1:
+```
+scp ch.elf root@192.168.3.1:
+```
 
+NOTA: Se recomienda, en el proceso de prototipado, primero probar el uncionamiento del microcontrolador haciedo uso de los relojes internos. Esto se configura en el archivo [mcuconf.h](https://github.com/leoperezlievano/SDR_UN/blob/master/SW/STM32F7_Blink/src/cfg/mcuconf.h), para mayot detalle revisar las notas de aplicación del fabrcante en su sección de reloj.
 
-# Instalar los archivos del xc3sprog.cpp
+## Instalar los archivos del xc3sprog.cpp
 
 Realizamos el comando para editar.
 
